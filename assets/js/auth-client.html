@@ -1,0 +1,60 @@
+﻿<!-- assets/js/auth-client.html -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+  // Client Firebase config (replace if you want a different project)
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGX8kexytQMuLkcR0qxXruhF_vWNbYhRo",
+    authDomain: "luxe-essentials.firebaseapp.com",
+    projectId: "luxe-essentials",
+    storageBucket: "luxe-essentials.firebasestorage.app",
+    messagingSenderId: "634800179477",
+    appId: "1:634800179477:web:458d7dc50dc878b12b011c",
+    measurementId: "G-KPH64DNQX3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Register form
+  document.getElementById("registerForm")?.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const email = document.getElementById("regEmail").value;
+    const password = document.getElementById("regPassword").value;
+    try { await createUserWithEmailAndPassword(auth, email, password); window.location.href = "/account.html"; } catch (err){ alert(err.message); }
+  });
+
+  // Login form
+  document.getElementById("loginForm")?.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+    try { await signInWithEmailAndPassword(auth, email, password); window.location.href = "/account.html"; } catch (err){ alert(err.message); }
+  });
+
+  // Google login
+  document.getElementById("googleLogin")?.addEventListener("click", async ()=>{
+    try { const provider = new GoogleAuthProvider(); await signInWithPopup(auth, provider); window.location.href = "/account.html"; } catch (err){ alert(err.message); }
+  });
+
+  // Forgot password
+  document.getElementById("forgotForm")?.addEventListener("submit", async (e)=>{ e.preventDefault(); const email = document.getElementById("forgotEmail").value; try { await sendPasswordResetEmail(auth,email); alert("Reset email sent."); } catch (err) { alert(err.message); } });
+
+  // Add review -> stores to Firestore as "pending"
+  document.getElementById("revForm")?.addEventListener("submit", async (e)=> {
+    e.preventDefault();
+    const name = document.getElementById("rv-name").value || "Anonymous";
+    const rating = Number(document.getElementById("rv-rating").value)||5;
+    const review = document.getElementById("rv-text").value || "";
+    try { await addDoc(collection(db,"reviews"), { name, rating, review, status:"pending", created: Date.now() }); alert("Thanks — pending approval."); } catch (err) { alert(err.message); }
+  });
+
+  // Auth state -> change header link
+  onAuthStateChanged(auth, user => {
+    const authLink = document.querySelector(".auth-link");
+    if(authLink) { if(user){ authLink.textContent = "My Account"; authLink.href = "/account.html"; } else { authLink.textContent = "Login"; authLink.href = "/login.html"; } }
+  });
+</script>

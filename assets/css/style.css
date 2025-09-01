@@ -1,0 +1,75 @@
+﻿:root{
+  --bg:#ffffff; --text:#111111; --purple:#4B0082; --accent:#8A2BE2; --gold:#FFD700; --muted:#666; --container:1200px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;padding-top:56px;padding-bottom:64px}
+.container{max-width:var(--container);margin:0 auto;padding:0 16px}
+
+/* Promo top slider */
+.top-slider{position:fixed;top:0;left:0;right:0;background:var(--purple);color:#fff;padding:8px 0;z-index:9999;overflow:hidden}
+.top-slider .slides{display:flex;transition:transform .6s ease-in-out;white-space:nowrap}
+.top-slider .slide{min-width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:4px 10px}
+.top-slider .signup-link{color:var(--gold);font-weight:700;text-decoration:underline}
+.top-slider .slider-controls{position:absolute;top:50%;width:100%;display:flex;justify-content:space-between;transform:translateY(-50%);padding:0 12px}
+.top-slider .slider-controls span{cursor:pointer;font-size:18px;opacity:.8;color:#fff}
+
+/* Brand logo above navbar */
+.brand-logo{text-align:center;font-family:"Playfair Display",serif;font-size:36px;color:var(--gold);margin-top:66px;padding:18px 0}
+
+/* Navbar */
+.navbar{position:sticky;top:56px;background:var(--purple);color:#fff;z-index:9998}
+.header-inner{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:var(--container);margin:0 auto}
+.nav-left{display:flex;gap:14px;align-items:center}
+.nav-left a{color:#fff;text-decoration:none;font-weight:600;padding:8px}
+.nav-left a:hover{color:var(--gold)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.search-input{padding:8px;border-radius:8px;border:none;min-width:180px;background:rgba(255,255,255,0.08);color:#fff}
+.icon{color:#fff;font-size:18px;cursor:pointer;position:relative}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--purple);font-weight:800;border-radius:999px;padding:2px 6px;font-size:12px;display:none}
+
+/* Mobile drawer */
+.hamburger{display:none;background:transparent;border:none;color:#fff;font-size:22px}
+.mobile-drawer{position:fixed;top:0;right:-320px;width:320px;height:100%;background:#fff;box-shadow:-12px 0 30px rgba(0,0,0,.12);transition:right .28s;z-index:10000;padding:20px}
+.mobile-drawer.open{right:0}
+.mobile-drawer a{display:block;color:var(--purple);padding:12px 0;border-bottom:1px solid #f3f3f3}
+
+/* Hero */
+.hero{margin:18px 0}
+.hero .wrap{position:relative;overflow:hidden;border-radius:12px}
+.hero .slides{display:flex;transition:transform .6s ease-in-out}
+.hero .slide{min-width:100%}
+.hero img{width:100%;height:420px;object-fit:cover;display:block}
+
+/* One-at-a-time featured carousel */
+.featured{margin:18px 0}
+.featured .track{display:flex;transition:transform .6s ease-in-out}
+.featured .item{flex:0 0 100%;max-width:100%;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card img{width:100%;height:320px;object-fit:cover}
+.card .info{padding:12px}
+
+/* Reviews */
+.reviews .wrap{display:block;margin:12px 0}
+.review-track{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.review-card{min-width:280px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.stars{color:var(--gold);font-weight:800}
+
+/* Newsletter */
+.newsletter .box{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+
+/* Footer */
+.site-footer{background:var(--purple);color:#fff;padding:20px;margin-top:20px}
+.footer-quick a{color:#fff;display:block;margin:6px 0}
+.shipping-bar{position:fixed;left:0;right:0;bottom:0;background:#2f0058;color:#fff;padding:10px;text-align:center;font-weight:700;z-index:900}
+
+/* Buttons */
+.btn{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:999px;font-weight:700;cursor:pointer}
+.btn:hover{background:#7a22d6}
+
+/* Responsive */
+@media (max-width:900px){
+  .search-input{display:none}
+  .nav-left{display:none}
+  .hamburger{display:inline-flex}
+  .brand-logo{margin-top:78px}
+}
