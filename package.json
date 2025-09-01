@@ -1,0 +1,14 @@
+﻿{
+  "name": "luxe-essentials",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "npx http-server -c-1 . -p 8080",
+    "serve": "npx http-server -c-1 . -p 8080"
+  },
+  "dependencies": {
+    "stripe": "^12.0.0",
+    "firebase-admin": "^11.0.0"
+  }
+}
